@@ -70,5 +70,5 @@ class GenerateRequest(BaseModel):
     prompt: str = Field(min_length=1, max_length=16000)
     history: list[dict[str, str]] | None = None
     retry: bool = False
-    provider: Literal["openai", "gemini"] | None = None
+    provider: Literal["openai", "gemini", "opencode-go"] | None = None
     model: str | None = Field(default=None, max_length=128)

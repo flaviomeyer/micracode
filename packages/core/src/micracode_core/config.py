@@ -30,7 +30,7 @@ class CoreConfig(BaseSettings):
     log_level: str = Field(default="INFO")
 
     # --- LLM ------------------------------------------------------------------
-    llm_provider: Literal["gemini", "openai", "ollama"] = Field(default="gemini")
+    llm_provider: Literal["gemini", "openai", "ollama", "opencode-go"] = Field(default="gemini")
 
     google_api_key: str = Field(default="")
     gemini_model: str = Field(default="gemini-2.5-flash")
@@ -41,12 +41,18 @@ class CoreConfig(BaseSettings):
     ollama_base_url: str = Field(default="http://localhost:11434")
     ollama_model: str = Field(default="")
 
+    opencode_go_api_key: str = Field(default="")
+    opencode_go_model: str = Field(default="glm-5.1")
+    opencode_go_base_url: str = Field(default="https://opencode.ai/zen/go/v1")
+
     @property
     def active_model(self) -> str:
         if self.llm_provider == "openai":
             return self.openai_model
         if self.llm_provider == "ollama":
             return self.ollama_model
+        if self.llm_provider == "opencode-go":
+            return self.opencode_go_model
         return self.gemini_model
 
     @property
@@ -55,6 +61,8 @@ class CoreConfig(BaseSettings):
             return self.openai_api_key
         if self.llm_provider == "ollama":
             return ""
+        if self.llm_provider == "opencode-go":
+            return self.opencode_go_api_key
         return self.google_api_key
 
     # --- Storage --------------------------------------------------------------

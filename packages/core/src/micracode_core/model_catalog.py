@@ -43,6 +43,20 @@ _PROVIDERS: tuple[_Provider, ...] = (
             _Model(id="gemini-2.5-flash-lite", label="Gemini 2.5 Flash Lite"),
         ),
     ),
+    _Provider(
+        id="opencode-go",
+        label="OpenCode Go",
+        models=(
+            _Model(id="glm-5.1", label="GLM-5.1"),
+            _Model(id="glm-5", label="GLM-5"),
+            _Model(id="kimi-k2.5", label="Kimi K2.5"),
+            _Model(id="kimi-k2.6", label="Kimi K2.6"),
+            _Model(id="deepseek-v4-pro", label="DeepSeek V4 Pro"),
+            _Model(id="deepseek-v4-flash", label="DeepSeek V4 Flash"),
+            _Model(id="mimo-v2.5", label="MiMo-V2.5"),
+            _Model(id="mimo-v2.5-pro", label="MiMo-V2.5-Pro"),
+        ),
+    ),
 )
 
 
@@ -62,6 +76,8 @@ def _provider_available(config: CoreConfig, pid: str) -> bool:
         return bool(config.openai_api_key)
     if pid == "gemini":
         return bool(config.google_api_key)
+    if pid == "opencode-go":
+        return bool(config.opencode_go_api_key)
     return False
 
 
@@ -118,6 +134,9 @@ def _default_selection(
             return ("ollama", env_model)
         if ollama_models:
             return ("ollama", ollama_models[0])
+    elif env_provider == "opencode-go":
+        if env_model:
+            return ("opencode-go", env_model)
     else:
         env = _provider(env_provider)
         if env is not None and env_model and _has_model(env, env_model):
@@ -169,7 +188,13 @@ def resolve(
         )
 
     if not _provider_available(config, p.id):
-        env_var = "OPENAI_API_KEY" if p.id == "openai" else "GOOGLE_API_KEY"
+        env_var = (
+            "OPENAI_API_KEY"
+            if p.id == "openai"
+            else "GOOGLE_API_KEY"
+            if p.id == "gemini"
+            else "OPENCODE_GO_API_KEY"
+        )
         raise ValueError(
             f"Provider {p.id!r} is selected but {env_var} is not configured "
             "on the server."

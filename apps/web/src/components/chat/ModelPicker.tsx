@@ -86,6 +86,8 @@ export function ModelPicker({ className }: { className?: string }) {
                           ? "Set OPENAI_API_KEY on the server to enable."
                           : p.id === "gemini"
                           ? "Set GOOGLE_API_KEY on the server to enable."
+                          : p.id === "opencode-go"
+                          ? "Set OPENCODE_GO_API_KEY on the server to enable."
                           : "Provider is not available."
                       }
                     >

@@ -62,6 +62,17 @@ class LLMFactory:
                 **kwargs,
             )
 
+        if resolved_provider == "opencode-go":
+            resolved_model = model or cfg.opencode_go_model
+            return ChatOpenAI(
+                model=resolved_model,
+                api_key=cfg.opencode_go_api_key or None,
+                base_url=cfg.opencode_go_base_url,
+                streaming=streaming,
+                temperature=temperature,
+                **kwargs,
+            )
+
         raise ValueError(f"Unsupported LLM provider: {resolved_provider!r}")
 
 

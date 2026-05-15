@@ -43,6 +43,8 @@ class Settings(CoreConfig):
             return "OPENAI_API_KEY"
         if self.llm_provider == "ollama":
             return ""
+        if self.llm_provider == "opencode-go":
+            return "OPENCODE_GO_API_KEY"
         return "GOOGLE_API_KEY"
 
 
